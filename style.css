@@ -1,0 +1,359 @@
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f7fa;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Cabecera y navegación */
+.header-fondo {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+    color: white;
+    padding: 0;
+    width: 100%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 20px;
+    position: relative;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    transition: background 0.3s, color 0.3s;
+    border-radius: 4px;
+}
+
+.nav-links a:hover {
+    background: #5757d1;
+}
+
+/* Dropdown menu */
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition: background-color 0.3s;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Contenido principal */
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.seccion {
+    display: none;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.oculto {
+    display: none;
+}
+
+.seccion:target,
+.seccion.activa {
+    display: block;
+}
+
+/* Encabezados */
+h1, h2, h3, h4 {
+    color: #1a237e;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e3e3e3;
+}
+
+h2 {
+    font-size: 1.8rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+h3 {
+    font-size: 1.4rem;
+    margin-top: 25px;
+}
+
+h4 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: #555;
+}
+
+/* Párrafos y texto */
+p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Imágenes */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Videos */
+iframe {
+    display: block;
+    max-width: 100%;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Enlaces */
+a {
+    color: #283593;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #5757d1;
+    text-decoration: underline;
+}
+
+/* Botones */
+.boton-formulario {
+    display: inline-block;
+    background-color: #283593;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin: 15px 0;
+    transition: background-color 0.3s;
+}
+
+.boton-formulario:hover {
+    background-color: #1a237e;
+    text-decoration: none;
+}
+
+/* Listas */
+ul {
+    margin: 15px 0;
+    padding-left: 20px;
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+/* Sección de fuentes */
+#Referencias {
+    background-color: #e8eaf6;
+    padding: 25px;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        display: none;
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    .nav-links li {
+        margin: 5px 0;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .dropdown-content {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        display: none;
+        margin-top: 10px;
+    }
+    
+    .dropdown.active .dropdown-content {
+        display: block;
+    }
+    
+    .dropbtn::after {
+        content: " ▼";
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    main {
+        padding: 10px;
+    }
+    
+    .seccion {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    iframe {
+        height: auto;
+        min-height: 250px;
+    }
+    
+    .boton-formulario {
+        display: block;
+        text-align: center;
+        margin: 15px auto;
+    }
+}
+
+/* Mejoras de estilo para elementos específicos */
+#inicio {
+    text-align: center;
+}
+
+#inicio h4 {
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+/* Estilo para las secciones con imágenes */
+.seccion p {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mejorar la visualización de los enlaces de fuentes */
+#Referencias a {
+    display: block;
+    padding: 8px 5px;
+    border-bottom: 1px dotted #ccc;
+}
+
+#Referencias a:last-child {
+    border-bottom: none;
+}
+
+/* Estilo para el menú desplegable en móviles */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 20px;
+        top: 15px;
+    }
+    
+    .navbar {
+        position: relative;
+    }
+}
